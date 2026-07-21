@@ -60,12 +60,11 @@ BATHYMETRY_AT_VEL = False       !   [Boolean] default = False
                                 ! If true, there are separate values for the basin depths at velocity points.
                                 ! Otherwise the effects of topography are entirely determined from thickness
                                 ! points.
-DT = 300.0                      !   [s]
+DT = @[DT_DYNAM_MOM6]           !   [s]
                                 ! The (baroclinic) dynamics time step.  The time-step that is actually used will
                                 ! be an integer fraction of the forcing time-step (DT_FORCING in ocean-only mode
                                 ! or the coupling timestep in coupled mode.)
-#DT_THERM = 1200.0               !   [s] default = 300.0
-DT_THERM = 300.0               !   [s] default = 300.0
+DT_THERM = @[DT_THERM_MOM6]     !   [s] default = 300.0
                                 ! The thermodynamic and tracer advection time step. Ideally DT_THERM should be
                                 ! an integer multiple of DT and less than the forcing or coupling time-step,
                                 ! unless THERMO_SPANS_COUPLING is true, in which case DT_THERM can be an integer
@@ -162,7 +161,7 @@ SAVE_INITIAL_CONDS = False      !   [Boolean] default = False
                                 ! If true, write the initial conditions to a file given by IC_OUTPUT_FILE.
 IC_OUTPUT_FILE = "MOM_IC"       ! default = "MOM_IC"
                                 ! The file into which to write the initial conditions.
-WRITE_GEOM = 0                  ! default = 1
+WRITE_GEOM = @[MOM6_WRITE_GEOM] ! default = 1
                                 ! If =0, never write the geometry and vertical grid files. If =1, write the
                                 ! geometry and vertical grid files only for a new simulation. If =2, always
                                 ! write the geometry and vertical grid files. Other values are invalid.
@@ -189,10 +188,10 @@ REENTRANT_Y = False             !   [Boolean] default = False
 TRIPOLAR_N = True               !   [Boolean] default = False
                                 ! Use tripolar connectivity at the northern edge of the domain.  With
                                 ! TRIPOLAR_N, NIGLOBAL must be even.
-NIGLOBAL = 4500                 !
+NIGLOBAL = @[NX_GLB]            !
                                 ! The total number of thickness grid points in the x-direction in the physical
                                 ! domain. With STATIC_MEMORY_ this is set in MOM_memory.h at compile time.
-NJGLOBAL = 3297                 !
+NJGLOBAL = @[NY_GLB]            !
                                 ! The total number of thickness grid points in the y-direction in the physical
                                 ! domain. With STATIC_MEMORY_ this is set in MOM_memory.h at compile time.
 NIHALO = 4                      ! default = 4
@@ -284,32 +283,30 @@ FATAL_INCONSISTENT_RESTART_TIME = False !   [Boolean] default = False
                                 ! If true and a time_in value is provided to MOM_initialize_state, verify that
                                 ! the time read from a restart file is the same as time_in, and issue a fatal
                                 ! error if it is not.  Otherwise, simply set the time to time_in if present.
-ODA_INCUPD = &Value               !   [Boolean] default = False
+ODA_INCUPD = @[ODA_INCUPD]      !   [Boolean] default = False
+                                ! If true, oda incremental updates will be applied
+                                ! everywhere in the domain.
 ODA_INCUPD_INC = True           ! default = True
                                 ! INCUPD files are increments and not full fields.
-ODA_INCUPD_FILE = "MOM.inc.TSzh.nc" ! The name of the file with the T,S,h increments.
-
-ODA_TEMPINC_VAR = "pt_inc"      ! default = "ptemp_inc"
-                                ! The name of the potential temperature inc. variable in
-                                ! ODA_INCUPD_FILE.
-ODA_SALTINC_VAR = "s_inc"       ! default = "sal_inc"
-                                ! The name of the salinity inc. variable in
-                                ! ODA_INCUPD_FILE.
-ODA_THK_VAR = "zh"              ! default = "h"
-                                ! The name of the layer thickness variable in
-                                ! ODA_INCUPD_FILE.
-ODA_INCUPD_UV = True            ! default=True
-ODA_INCUPD_UV_FILE = "MOM.inc.UV.nc" ! The name of the file with the U,V increments.
-
-ODA_UINC_VAR = "u_inc"          ! default = "u_inc"
-                                ! The name of the zonal vel. inc. variable in
-                                ! ODA_INCUPD_UV_FILE.
-ODA_VINC_VAR = "v_inc"          ! default = "v_inc"
-                                ! The name of the meridional vel. inc. variable in
-                                ! ODA_INCUPD_UV_FILE.
-ODA_INCUPD_NHOURS =6.0         ! default=3.0
-                                ! Number of hours for full update (0=direct insertion).
-                                ! If true, oda incremental updates will be applied everywhere in the domain.
+ODA_INCUPD_FILE = "mom6_increment.nc"   ! The name of the file with the T,S,h increments.
+ODA_TEMPINC_VAR = @[ODA_TEMPINC_VAR]    ! default = "ptemp_inc"
+                                        ! The name of the potential temperature inc. variable in
+                                        ! ODA_INCUPD_FILE.
+ODA_SALTINC_VAR = @[ODA_SALTINC_VAR]    ! default = "sal_inc"
+                                        ! The name of the salinity inc. variable in
+                                        ! ODA_INCUPD_FILE.
+ODA_THK_VAR = @[ODA_THK_VAR]            ! default = "h"
+                                        ! The name of the int. depth inc. variable in
+                                        ! ODA_INCUPD_FILE.
+ODA_INCUPD_UV = @[ODA_INCUPD_UV]        !
+ODA_UINC_VAR = @[ODA_UINC_VAR]          ! default = "u_inc"
+                                        ! The name of the zonal vel. inc. variable in
+                                        ! ODA_INCUPD_FILE.
+ODA_VINC_VAR = @[ODA_VINC_VAR]          ! default = "v_inc"
+                                        ! The name of the meridional vel. inc. variable in
+                                        ! ODA_INCUPD_FILE.
+ODA_INCUPD_NHOURS = @[ODA_INCUPD_NHOURS]   ! default=3.0
+                                        ! Number of hours for full update (0=direct insertion).
 SPONGE = False                  !   [Boolean] default = False
                                 ! If true, sponges may be applied anywhere in the domain. The exact location and
                                 ! properties of those sponges are specified via SPONGE_CONFIG.
@@ -673,7 +670,7 @@ DIAG_COORDS = "z Z ZSTAR"       ! default = "z Z ZSTAR"
                                 ! A list of string tuples associating diag_table modules to a coordinate
                                 ! definition used for diagnostics. Each string is of the form "MODULE_SUFFIX
                                 ! PARAMETER_SUFFIX COORDINATE_NAME".
-DIAG_MISVAL = 1.0E+20           !   [various] default = 1.0E+20
+DIAG_MISVAL = @[MOM6_DIAG_MISVAL] !   [various] default = 1.0E+20
                                 ! Set the default missing value to use for diagnostics.
 DIAG_AS_CHKSUM = False          !   [Boolean] default = False
                                 ! Instead of writing diagnostics to the diag manager, write a text file
@@ -1924,11 +1921,11 @@ ENERGYSAVEDAYS_GEOMETRIC = 0.0  !   [days] default = 0.0
                                 ! increases by a factor of 2. after each call to write_energy.
 
 ! === module ocean_stochastics_init ===
-DO_SPPT = False                 !   [Boolean] default = False
+DO_SPPT = @[DO_OCN_SPPT]        !   [Boolean] default = False
                                 ! If true, then stochastically perturb the thermodynamic tendemcies of T,S, amd
                                 ! h.  Amplitude and correlations are controlled by the nam_stoch namelist in the
                                 ! UFS model only.
-PERT_EPBL = False               !   [Boolean] default = False
+PERT_EPBL = @[PERT_EPBL]        !   [Boolean] default = False
                                 ! If true, then stochastically perturb the kinetic energy production and
                                 ! dissipation terms.  Amplitude and correlations are controlled by the nam_stoch
                                 ! namelist in the UFS model only.
