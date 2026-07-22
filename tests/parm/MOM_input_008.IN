@@ -222,7 +222,7 @@ GRID_CONFIG = "mosaic"          !
                                 !     cartesian - use a (flat) Cartesian grid.
                                 !     spherical - use a simple spherical grid.
                                 !     mercator - use a Mercator spherical grid.
-GRID_FILE = "ocean_hgrid.nc"    !
+GRID_FILE = "regional.mom6.nc"  !
                                 ! Name of the file from which to read horizontal grid data.
 USE_TRIPOLAR_GEOLONB_BUG = False !   [Boolean] default = False
                                 ! If true, use older code that incorrectly sets the longitude in some points
@@ -313,45 +313,61 @@ ODA_INCUPD_NHOURS = @[ODA_INCUPD_NHOURS]   ! default=3.0
 SPONGE = False                  !   [Boolean] default = False
                                 ! If true, sponges may be applied anywhere in the domain. The exact location and
                                 ! properties of those sponges are specified via SPONGE_CONFIG.
-INIT_LAYERS_FROM_Z_FILE = True  !   [Boolean] default = False
+INIT_LAYERS_FROM_Z_FILE = @[MOM6_INIT_FROM_Z] !   [Boolean] default = False
                                 ! If true, initialize the layer thicknesses, temperatures, and salinities from a
                                 ! Z-space file on a latitude-longitude grid.
 
-!hCk === module MOM_initialize_layers_from_Z ===
-TEMP_SALT_Z_INIT_FILE = ""      ! default = "temp_salt_z.nc"
+! === module MOM_initialize_layers_from_Z ===
+TEMP_SALT_Z_INIT_FILE = "MOM6_IC_TS.nc"  ! default = "temp_salt_z.nc"
                                 ! The name of the z-space input file used to initialize temperatures (T) and
                                 ! salinities (S). If T and S are not in the same file, TEMP_Z_INIT_FILE and
                                 ! SALT_Z_INIT_FILE must be set.
-!TEMP_Z_INIT_FILE = "WOA13_PTEMP_m01.nc" ! default = ""
-TEMP_Z_INIT_FILE = "woa13_decav_ptemp_monthly_fulldepth_01.nc" ! default = ""
-                                ! The name of the z-space input file used to initialize temperatures, only.
-!SALT_Z_INIT_FILE = "WOA13_SALT_m01.nc" ! default = "" 
-SALT_Z_INIT_FILE = "woa13_decav_s_monthly_fulldepth_01.nc" ! default = ""
-                                ! The name of the z-space input file used to initialize temperatures, only.
-!Z_INIT_FILE_PTEMP_VAR = "PTEMP" ! default = "ptemp" 
-Z_INIT_FILE_PTEMP_VAR = "ptemp_an" ! default = "ptemp"
-                                ! The name of the potential temperature variable in TEMP_Z_INIT_FILE.
-!Z_INIT_FILE_SALT_VAR = "SALT"   ! default = "salt" 
-Z_INIT_FILE_SALT_VAR = "s_an"   ! default = "salt" 
-                                ! The name of the salinity variable in SALT_Z_INIT_FILE.
+Z_INIT_FILE_PTEMP_VAR = "temp"  ! default = "ptemp"
+                                ! The name of the potential temperature variable in TEMP_SALT_Z_INIT_FILE.
+Z_INIT_FILE_SALT_VAR = "salt"   ! default = "salt"
+                                ! The name of the salinity variable in TEMP_SALT_Z_INIT_FILE.
 Z_INIT_ALE_REMAPPING = True     !   [Boolean] default = False
                                 ! If True, then remap straight to model coordinate from file.
+Z_INIT_REMAP_OLD_ALG = True     !   [Boolean] default = True
+                                ! If false, uses the preferred remapping algorithm for initialization. If true,
+                                ! use an older, less robust algorithm for remapping.
 
-Z_INIT_HOMOGENIZE = False       !   [Boolean] default = False
-                                ! If True, then horizontally homogenize the interpolated
-                                ! initial conditions.
-Z_INIT_REMAPPING_SCHEME = "PPM_IH4" ! default = "PPM_IH4"
-                                ! The remapping scheme to use if using Z_INIT_ALE_REMAPPING
-                                ! is True.
-Z_INIT_REMAP_GENERAL = True     !   [Boolean] default = False
-                                ! If false, only initializes to z* coordinates.
-                                ! If true, allows initialization directly to general coordinates.
-Z_INIT_REMAP_FULL_COLUMN = True !   [Boolean] default = True
-                                ! If false, only reconstructs profiles for valid data points.
-                                ! If true, inserts vanished layers below the valid data.
-Z_INIT_REMAP_OLD_ALG = False    !   [Boolean] default = True
-                                ! If false, uses the preferred remapping algorithm for initialization.
-                                ! If true, use an older, less robust algorithm for remapping.
+! === MOM6 WarmStarts ===
+THICKNESS_CONFIG = "file"       ! default = "uniform"
+                                ! Determines how the initial layer thicknesses are specified for a new run.
+                                ! 'file' reads interface heights from THICKNESS_FILE.
+THICKNESS_FILE = @[MOM6_WARMSTART_FILE] !
+                                ! The name of the thickness file.
+ADJUST_THICKNESS = True         !   [Boolean] default = False
+                                ! If true, all mass below the bottom removed if the topography is shallower than
+                                ! the thickness input file would indicate.
+THICKNESS_TOLERANCE = 0.1       !   [m] default = 0.1
+                                ! A parameter that controls the tolerance when adjusting the thickness to fit
+                                ! the bathymetry. Used when ADJUST_THICKNESS=True.
+INTERFACE_IC_VAR = "eta"        ! default = "eta"
+                                ! The variable name for initial conditions for interface heights relative to
+                                ! mean sea level, positive upward unless otherwise rescaled.
+INTERFACE_IC_RESCALE = 1.0      !   [various] default = 1.0
+                                ! A factor by which to rescale the initial interface heights.
+TS_CONFIG = "file"              !
+                                ! Determines how the initial temperatures and salinities are specified for a new
+                                ! run. 'file' reads from TS_FILE.
+TS_FILE = @[MOM6_WARMSTART_FILE]      !
+                                ! The initial condition file for temperature.
+TEMP_IC_VAR = "Temp"            ! default = "PTEMP"
+                                ! The initial condition variable for potential temperature.
+SALT_IC_VAR = "Salt"            ! default = "SALT"
+                                ! The initial condition variable for salinity.
+SALT_FILE = @[MOM6_WARMSTART_FILE]    ! default = "none"
+                                ! The initial condition file for salinity.
+VELOCITY_CONFIG = @[MOM6_INIT_UV]     ! default = "zero"
+                                ! Determines how the initial velocities are specified for a new run.
+                                ! 'file' reads from VELOCITY_FILE; 'zero' starts the fluid at rest.
+VELOCITY_FILE = @[MOM6_WARMSTART_FILE]
+                                ! The name of the velocity initial condition file.
+U_IC_VAR = "u"                  ! default = "u"
+                                ! The initial condition variable for zonal velocity in VELOCITY_FILE.
+V_IC_VAR = "v"                  ! default = "v"
 
 
 ! === module MOM_open_boundary ===
@@ -1961,7 +1977,7 @@ MAX_P_SURF = 0.0                !   [Pa] default = -1.0
                                 ! structure does not limit the water that can be frozen out of the ocean and the
                                 ! ice-ocean heat fluxes are treated explicitly.  No limit is applied if a
                                 ! negative value is used.
-RESTORE_SALINITY = True         !   [Boolean] default = False
+RESTORE_SALINITY = False        !   [Boolean] default = False
                                 ! If true, the coupled driver will add a globally-balanced fresh-water flux that
                                 ! drives sea-surface salinity toward specified values.
 RESTORE_TEMPERATURE = False     !   [Boolean] default = False
@@ -2062,6 +2078,9 @@ ALLOW_ICEBERG_FLUX_DIAGNOSTICS = False !   [Boolean] default = False
 ALLOW_FLUX_ADJUSTMENTS = False  !   [Boolean] default = False
                                 ! If true, allows flux adjustments to specified via the data_table using the
                                 ! component name 'OCN'.
+LIQUID_RUNOFF_FROM_DATA = @[MOM6_RIVER_RUNOFF] !   [Boolean] default = False
+                                ! If true, allows liquid river runoff to be specified via the data_table using
+                                ! the component name 'OCN'.
 
 ! === module MOM_restart ===
 USE_WAVES = False               !   [Boolean] default = False
