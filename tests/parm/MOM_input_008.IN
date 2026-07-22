@@ -222,7 +222,7 @@ GRID_CONFIG = "mosaic"          !
                                 !     cartesian - use a (flat) Cartesian grid.
                                 !     spherical - use a simple spherical grid.
                                 !     mercator - use a Mercator spherical grid.
-GRID_FILE = "regional.mom6.nc"  !
+GRID_FILE = "ocean_hgrid.nc"    !
                                 ! Name of the file from which to read horizontal grid data.
 USE_TRIPOLAR_GEOLONB_BUG = False !   [Boolean] default = False
                                 ! If true, use older code that incorrectly sets the longitude in some points
@@ -256,10 +256,13 @@ TOPO_CONFIG = "file"            !
                                 !     Phillips - ACC-like idealized topography used in the Phillips config.
                                 !     dense - Denmark Strait-like dense water formation and overflow.
                                 !     USER - call a user modified routine.
-TOPO_FILE = "depth_GLBb0.08_09m11ob2_mom6.nc" ! default = "topog.nc"
-!TOPO_FILE = "regional.depth.rtofs.nc" ! default = "topog.nc"
-!TOPO_FILE = "depth_GLBb0.08_RTOFS_mom6.nc" ! default = "topog.nc"
-!TOPO_FILE = "depth_GLBb0.08_09m11ob_mom6.nc" ! default = "topog.nc"
+TOPO_FILE = "ocean_topog.nc"    ! default = "topog.nc"
+! Standard MOM6 name; the staged file is the RTOFS GLBb0.08 bathymetry.
+! Source dataset provenance (previous candidate names):
+!TOPO_FILE = "depth_GLBb0.08_09m11ob2_mom6.nc"
+!TOPO_FILE = "regional.depth.rtofs.nc"
+!TOPO_FILE = "depth_GLBb0.08_RTOFS_mom6.nc"
+!TOPO_FILE = "depth_GLBb0.08_09m11ob_mom6.nc"
                                 ! The file from which the bathymetry is read.
 TOPO_VARNAME = "depth"          ! default = "depth"
                                 ! The name of the bathymetry variable in TOPO_FILE.
@@ -678,7 +681,7 @@ DIAG_AS_CHKSUM = False          !   [Boolean] default = False
 AVAILABLE_DIAGS_FILE = "available_diags.000000" ! default = "available_diags.000000"
                                 ! A file into which to write a list of all available ocean diagnostics that can
                                 ! be included in a diag_table.
-DIAG_COORD_DEF_Z = "WOA09"      ! default = "WOA09"
+DIAG_COORD_DEF_Z = "FILE:@[MOM6_DIAG_COORD_DEF_Z_FILE],interfaces=zw" ! default = "WOA09"
                                 ! Determines how to specify the coordinate resolution. Valid options are:
                                 !  PARAM       - use the vector-parameter DIAG_COORD_RES_Z
                                 !  UNIFORM[:N] - uniformly distributed
