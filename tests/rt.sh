@@ -773,9 +773,10 @@ case ${MACHINE_ID} in
     fi
 
     export LD_PRELOAD=/usr/lib64/libstdc++.so.6
-    module use /ncrc/proj/epic/spack-stack/c6/spack-stack-1.9.2/envs/ue-intel-2023.2.0/install/modulefiles/Core
-    module load stack-intel/2023.2.0
-    module load cray-mpich/8.1.30
+    module use /gpfs/f6/sfs-cpu/world-shared/Alexander.Hrabski/fms+yaml/spack-stack/envs/unified-env.fmsplusyaml/modules/Core
+    module load stack-intel-oneapi-compilers/2025.2.1
+    module use /gpfs/f6/sfs-cpu/world-shared/Alexander.Hrabski/fms+yaml/spack-stack/envs/unified-env.fmsplusyaml/modules/intel-oneapi-compilers/2025.2.1
+    module load stack-cray-mpich/8.1.32
     module load python/3.11
     if [[ "${ECFLOW:-false}" == true ]] ; then
       module use /ncrc/proj/epic/spack-stack/c6/spack-stack-1.9.2/envs/ue-intel-2023.2.0/install/modulefiles/gcc/12.3.0
