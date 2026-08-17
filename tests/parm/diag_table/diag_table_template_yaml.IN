@@ -1,0 +1,1102 @@
+title: @[SYEAR]@[SMONTH]@[SDAY].@[SHOUR]Z.@[ATMRES].64bit.non-mono
+base_date: @[SYEAR] @[SMONTH] @[SDAY] @[SHOUR] 0 0
+diag_files:
+- file_name: fv3_history
+  time_units: hours
+  unlimdim: time
+  freq: 0 hours
+  varlist:
+  - module: gfs_dyn
+    var_name: ucomp
+    output_name: ugrd
+    reduction: none
+    kind: r4
+  - module: gfs_dyn
+    var_name: vcomp
+    output_name: vgrd
+    reduction: none
+    kind: r4
+  - module: gfs_dyn
+    var_name: sphum
+    output_name: spfh
+    reduction: none
+    kind: r4
+  - module: gfs_dyn
+    var_name: temp
+    output_name: tmp
+    reduction: none
+    kind: r4
+  - module: gfs_dyn
+    var_name: liq_wat
+    output_name: clwmr
+    reduction: none
+    kind: r4
+  - module: gfs_dyn
+    var_name: o3mr
+    reduction: none
+    kind: r4
+  - module: gfs_dyn
+    var_name: delp
+    output_name: dpres
+    reduction: none
+    kind: r4
+  - module: gfs_dyn
+    var_name: delz
+    reduction: none
+    kind: r4
+  - module: gfs_dyn
+    var_name: w
+    output_name: dzdt
+    reduction: none
+    kind: r4
+  - module: gfs_dyn
+    var_name: omga
+    reduction: none
+    kind: r4
+  - module: gfs_dyn
+    var_name: ice_wat
+    output_name: icmr
+    reduction: none
+    kind: r4
+  - module: gfs_dyn
+    var_name: rainwat
+    output_name: rwmr
+    reduction: none
+    kind: r4
+  - module: gfs_dyn
+    var_name: snowwat
+    output_name: snmr
+    reduction: none
+    kind: r4
+  - module: gfs_dyn
+    var_name: graupel
+    output_name: grle
+    reduction: none
+    kind: r4
+  - module: gfs_dyn
+    var_name: ps
+    output_name: pressfc
+    reduction: none
+    kind: r4
+  - module: gfs_dyn
+    var_name: hs
+    output_name: hgtsfc
+    reduction: none
+    kind: r4
+  - module: gfs_dyn
+    var_name: so2
+    reduction: none
+    kind: r4
+  - module: gfs_dyn
+    var_name: so4
+    reduction: none
+    kind: r4
+  - module: gfs_dyn
+    var_name: dms
+    reduction: none
+    kind: r4
+  - module: gfs_dyn
+    var_name: msa
+    reduction: none
+    kind: r4
+  - module: gfs_dyn
+    var_name: bc1
+    reduction: none
+    kind: r4
+  - module: gfs_dyn
+    var_name: bc2
+    reduction: none
+    kind: r4
+  - module: gfs_dyn
+    var_name: oc1
+    reduction: none
+    kind: r4
+  - module: gfs_dyn
+    var_name: oc2
+    reduction: none
+    kind: r4
+  - module: gfs_dyn
+    var_name: dust1
+    reduction: none
+    kind: r4
+  - module: gfs_dyn
+    var_name: dust2
+    reduction: none
+    kind: r4
+  - module: gfs_dyn
+    var_name: dust3
+    reduction: none
+    kind: r4
+  - module: gfs_dyn
+    var_name: dust4
+    reduction: none
+    kind: r4
+  - module: gfs_dyn
+    var_name: dust5
+    reduction: none
+    kind: r4
+  - module: gfs_dyn
+    var_name: seas1
+    reduction: none
+    kind: r4
+  - module: gfs_dyn
+    var_name: seas2
+    reduction: none
+    kind: r4
+  - module: gfs_dyn
+    var_name: seas3
+    reduction: none
+    kind: r4
+  - module: gfs_dyn
+    var_name: seas4
+    reduction: none
+    kind: r4
+  - module: gfs_dyn
+    var_name: seas5
+    reduction: none
+    kind: r4
+  - module: gfs_dyn
+    var_name: nh3
+    reduction: none
+    kind: r4
+  - module: gfs_dyn
+    var_name: nh4a
+    reduction: none
+    kind: r4
+  - module: gfs_dyn
+    var_name: no3an1
+    reduction: none
+    kind: r4
+  - module: gfs_dyn
+    var_name: no3an2
+    reduction: none
+    kind: r4
+  - module: gfs_dyn
+    var_name: no3an3
+    reduction: none
+    kind: r4
+  - module: gfs_dyn
+    var_name: pm25
+    reduction: none
+    kind: r4
+  - module: gfs_dyn
+    var_name: pm10
+    reduction: none
+    kind: r4
+- file_name: fv3_history2d
+  time_units: hours
+  unlimdim: time
+  freq: 0 hours
+  varlist:
+  - module: gfs_phys
+    var_name: frzr
+    reduction: none
+    kind: r4
+  - module: gfs_phys
+    var_name: frzrb
+    reduction: none
+    kind: r4
+  - module: gfs_phys
+    var_name: frozr
+    reduction: none
+    kind: r4
+  - module: gfs_phys
+    var_name: frozrb
+    reduction: none
+    kind: r4
+  - module: gfs_phys
+    var_name: tsnowp
+    reduction: none
+    kind: r4
+  - module: gfs_phys
+    var_name: tsnowpb
+    reduction: none
+    kind: r4
+  - module: gfs_phys
+    var_name: rhonewsn
+    reduction: none
+    kind: r4
+  - module: gfs_phys
+    var_name: ALBDO_ave
+    output_name: albdo_ave
+    reduction: none
+    kind: r4
+  - module: gfs_phys
+    var_name: cnvprcp_ave
+    output_name: cprat_ave
+    reduction: none
+    kind: r4
+  - module: gfs_phys
+    var_name: cnvprcpb_ave
+    output_name: cpratb_ave
+    reduction: none
+    kind: r4
+  - module: gfs_phys
+    var_name: totprcp_ave
+    output_name: prate_ave
+    reduction: none
+    kind: r4
+  - module: gfs_phys
+    var_name: totprcpb_ave
+    output_name: prateb_ave
+    reduction: none
+    kind: r4
+  - module: gfs_phys
+    var_name: DLWRF
+    output_name: dlwrf_ave
+    reduction: none
+    kind: r4
+  - module: gfs_phys
+    var_name: DLWRFI
+    output_name: dlwrf
+    reduction: none
+    kind: r4
+  - module: gfs_phys
+    var_name: ULWRF
+    output_name: ulwrf_ave
+    reduction: none
+    kind: r4
+  - module: gfs_phys
+    var_name: ULWRFI
+    output_name: ulwrf
+    reduction: none
+    kind: r4
+  - module: gfs_phys
+    var_name: DSWRF
+    output_name: dswrf_ave
+    reduction: none
+    kind: r4
+  - module: gfs_phys
+    var_name: DSWRFI
+    output_name: dswrf
+    reduction: none
+    kind: r4
+  - module: gfs_phys
+    var_name: USWRF
+    output_name: uswrf_ave
+    reduction: none
+    kind: r4
+  - module: gfs_phys
+    var_name: USWRFI
+    output_name: uswrf
+    reduction: none
+    kind: r4
+  - module: gfs_phys
+    var_name: DSWRFtoa
+    output_name: dswrf_avetoa
+    reduction: none
+    kind: r4
+  - module: gfs_phys
+    var_name: USWRFtoa
+    output_name: uswrf_avetoa
+    reduction: none
+    kind: r4
+  - module: gfs_phys
+    var_name: ULWRFtoa
+    output_name: ulwrf_avetoa
+    reduction: none
+    kind: r4
+  - module: gfs_phys
+    var_name: gflux_ave
+    reduction: none
+    kind: r4
+  - module: gfs_phys
+    var_name: hpbl
+    reduction: none
+    kind: r4
+  - module: gfs_phys
+    var_name: lhtfl_ave
+    reduction: none
+    kind: r4
+  - module: gfs_phys
+    var_name: shtfl_ave
+    reduction: none
+    kind: r4
+  - module: gfs_phys
+    var_name: pwat
+    reduction: none
+    kind: r4
+  - module: gfs_phys
+    var_name: soilm
+    reduction: none
+    kind: r4
+  - module: gfs_phys
+    var_name: TCDC_aveclm
+    output_name: tcdc_aveclm
+    reduction: none
+    kind: r4
+  - module: gfs_phys
+    var_name: TCDC_avebndcl
+    output_name: tcdc_avebndcl
+    reduction: none
+    kind: r4
+  - module: gfs_phys
+    var_name: TCDC_avehcl
+    output_name: tcdc_avehcl
+    reduction: none
+    kind: r4
+  - module: gfs_phys
+    var_name: TCDC_avelcl
+    output_name: tcdc_avelcl
+    reduction: none
+    kind: r4
+  - module: gfs_phys
+    var_name: TCDC_avemcl
+    output_name: tcdc_avemcl
+    reduction: none
+    kind: r4
+  - module: gfs_phys
+    var_name: TCDCcnvcl
+    output_name: tcdccnvcl
+    reduction: none
+    kind: r4
+  - module: gfs_phys
+    var_name: PREScnvclt
+    output_name: prescnvclt
+    reduction: none
+    kind: r4
+  - module: gfs_phys
+    var_name: PREScnvclb
+    output_name: prescnvclb
+    reduction: none
+    kind: r4
+  - module: gfs_phys
+    var_name: PRES_avehct
+    output_name: pres_avehct
+    reduction: none
+    kind: r4
+  - module: gfs_phys
+    var_name: PRES_avehcb
+    output_name: pres_avehcb
+    reduction: none
+    kind: r4
+  - module: gfs_phys
+    var_name: TEMP_avehct
+    output_name: tmp_avehct
+    reduction: none
+    kind: r4
+  - module: gfs_phys
+    var_name: PRES_avemct
+    output_name: pres_avemct
+    reduction: none
+    kind: r4
+  - module: gfs_phys
+    var_name: PRES_avemcb
+    output_name: pres_avemcb
+    reduction: none
+    kind: r4
+  - module: gfs_phys
+    var_name: TEMP_avemct
+    output_name: tmp_avemct
+    reduction: none
+    kind: r4
+  - module: gfs_phys
+    var_name: PRES_avelct
+    output_name: pres_avelct
+    reduction: none
+    kind: r4
+  - module: gfs_phys
+    var_name: PRES_avelcb
+    output_name: pres_avelcb
+    reduction: none
+    kind: r4
+  - module: gfs_phys
+    var_name: TEMP_avelct
+    output_name: tmp_avelct
+    reduction: none
+    kind: r4
+  - module: gfs_phys
+    var_name: u-gwd_ave
+    reduction: none
+    kind: r4
+  - module: gfs_phys
+    var_name: v-gwd_ave
+    reduction: none
+    kind: r4
+  - module: gfs_phys
+    var_name: dusfc
+    output_name: uflx_ave
+    reduction: none
+    kind: r4
+  - module: gfs_phys
+    var_name: dvsfc
+    output_name: vflx_ave
+    reduction: none
+    kind: r4
+  - module: gfs_phys
+    var_name: psurf
+    output_name: pressfc
+    reduction: none
+    kind: r4
+  - module: gfs_phys
+    var_name: u10m
+    output_name: ugrd10m
+    reduction: none
+    kind: r4
+  - module: gfs_phys
+    var_name: v10m
+    output_name: vgrd10m
+    reduction: none
+    kind: r4
+  - module: gfs_phys
+    var_name: cldfra
+    reduction: none
+    kind: r4
+  - module: gfs_sfc
+    var_name: crain
+    reduction: none
+    kind: r4
+  - module: gfs_sfc
+    var_name: tprcp
+    reduction: none
+    kind: r4
+  - module: gfs_sfc
+    var_name: hgtsfc
+    output_name: orog
+    reduction: none
+    kind: r4
+  - module: gfs_sfc
+    var_name: weasd
+    reduction: none
+    kind: r4
+  - module: gfs_sfc
+    var_name: f10m
+    reduction: none
+    kind: r4
+  - module: gfs_sfc
+    var_name: q2m
+    output_name: spfh2m
+    reduction: none
+    kind: r4
+  - module: gfs_sfc
+    var_name: t2m
+    output_name: tmp2m
+    reduction: none
+    kind: r4
+  - module: gfs_sfc
+    var_name: tsfc
+    output_name: tmpsfc
+    reduction: none
+    kind: r4
+  - module: gfs_sfc
+    var_name: vtype
+    reduction: none
+    kind: r4
+  - module: gfs_sfc
+    var_name: stype
+    output_name: sotyp
+    reduction: none
+    kind: r4
+  - module: gfs_sfc
+    var_name: slmsksfc
+    output_name: land
+    reduction: none
+    kind: r4
+  - module: gfs_sfc
+    var_name: vfracsfc
+    output_name: veg
+    reduction: none
+    kind: r4
+  - module: gfs_sfc
+    var_name: zorlsfc
+    output_name: sfcr
+    reduction: none
+    kind: r4
+  - module: gfs_sfc
+    var_name: uustar
+    output_name: fricv
+    reduction: none
+    kind: r4
+  - module: gfs_sfc
+    var_name: soilt1
+    reduction: none
+    kind: r4
+  - module: gfs_sfc
+    var_name: soilt2
+    reduction: none
+    kind: r4
+  - module: gfs_sfc
+    var_name: soilt3
+    reduction: none
+    kind: r4
+  - module: gfs_sfc
+    var_name: soilt4
+    reduction: none
+    kind: r4
+  - module: gfs_sfc
+    var_name: soilw1
+    reduction: none
+    kind: r4
+  - module: gfs_sfc
+    var_name: soilw2
+    reduction: none
+    kind: r4
+  - module: gfs_sfc
+    var_name: soilw3
+    reduction: none
+    kind: r4
+  - module: gfs_sfc
+    var_name: soilw4
+    reduction: none
+    kind: r4
+  - module: gfs_sfc
+    var_name: slc_1
+    output_name: soill1
+    reduction: none
+    kind: r4
+  - module: gfs_sfc
+    var_name: slc_2
+    output_name: soill2
+    reduction: none
+    kind: r4
+  - module: gfs_sfc
+    var_name: slc_3
+    output_name: soill3
+    reduction: none
+    kind: r4
+  - module: gfs_sfc
+    var_name: slc_4
+    output_name: soill4
+    reduction: none
+    kind: r4
+  - module: gfs_sfc
+    var_name: slope
+    output_name: sltyp
+    reduction: none
+    kind: r4
+  - module: gfs_sfc
+    var_name: alnsf
+    reduction: none
+    kind: r4
+  - module: gfs_sfc
+    var_name: alnwf
+    reduction: none
+    kind: r4
+  - module: gfs_sfc
+    var_name: alvsf
+    reduction: none
+    kind: r4
+  - module: gfs_sfc
+    var_name: alvwf
+    reduction: none
+    kind: r4
+  - module: gfs_sfc
+    var_name: canopy
+    output_name: cnwat
+    reduction: none
+    kind: r4
+  - module: gfs_sfc
+    var_name: facsf
+    reduction: none
+    kind: r4
+  - module: gfs_sfc
+    var_name: facwf
+    reduction: none
+    kind: r4
+  - module: gfs_sfc
+    var_name: ffhh
+    reduction: none
+    kind: r4
+  - module: gfs_sfc
+    var_name: ffmm
+    reduction: none
+    kind: r4
+  - module: gfs_sfc
+    var_name: fice
+    output_name: icec
+    reduction: none
+    kind: r4
+  - module: gfs_sfc
+    var_name: hice
+    output_name: icetk
+    reduction: none
+    kind: r4
+  - module: gfs_sfc
+    var_name: snoalb
+    reduction: none
+    kind: r4
+  - module: gfs_sfc
+    var_name: shdmax
+    reduction: none
+    kind: r4
+  - module: gfs_sfc
+    var_name: shdmin
+    reduction: none
+    kind: r4
+  - module: gfs_sfc
+    var_name: snowd
+    output_name: snod
+    reduction: none
+    kind: r4
+  - module: gfs_sfc
+    var_name: tg3
+    reduction: none
+    kind: r4
+  - module: gfs_sfc
+    var_name: tisfc
+    reduction: none
+    kind: r4
+  - module: gfs_sfc
+    var_name: tref
+    reduction: none
+    kind: r4
+  - module: gfs_sfc
+    var_name: z_c
+    output_name: zc
+    reduction: none
+    kind: r4
+  - module: gfs_sfc
+    var_name: c_0
+    output_name: c0
+    reduction: none
+    kind: r4
+  - module: gfs_sfc
+    var_name: c_d
+    output_name: cd
+    reduction: none
+    kind: r4
+  - module: gfs_sfc
+    var_name: w_0
+    output_name: w0
+    reduction: none
+    kind: r4
+  - module: gfs_sfc
+    var_name: w_d
+    output_name: wd
+    reduction: none
+    kind: r4
+  - module: gfs_sfc
+    var_name: xt
+    reduction: none
+    kind: r4
+  - module: gfs_sfc
+    var_name: xz
+    reduction: none
+    kind: r4
+  - module: gfs_sfc
+    var_name: dt_cool
+    output_name: dtcool
+    reduction: none
+    kind: r4
+  - module: gfs_sfc
+    var_name: xs
+    reduction: none
+    kind: r4
+  - module: gfs_sfc
+    var_name: xu
+    reduction: none
+    kind: r4
+  - module: gfs_sfc
+    var_name: xv
+    reduction: none
+    kind: r4
+  - module: gfs_sfc
+    var_name: xtts
+    reduction: none
+    kind: r4
+  - module: gfs_sfc
+    var_name: xzts
+    reduction: none
+    kind: r4
+  - module: gfs_sfc
+    var_name: d_conv
+    output_name: dconv
+    reduction: none
+    kind: r4
+  - module: gfs_sfc
+    var_name: qrain
+    reduction: none
+    kind: r4
+  - module: gfs_phys
+    var_name: acond
+    reduction: none
+    kind: r4
+  - module: gfs_phys
+    var_name: cduvb_ave
+    reduction: none
+    kind: r4
+  - module: gfs_phys
+    var_name: cpofp
+    reduction: none
+    kind: r4
+  - module: gfs_phys
+    var_name: duvb_ave
+    reduction: none
+    kind: r4
+  - module: gfs_phys
+    var_name: csdlf_ave
+    output_name: csdlf
+    reduction: none
+    kind: r4
+  - module: gfs_phys
+    var_name: csusf_ave
+    output_name: csusf
+    reduction: none
+    kind: r4
+  - module: gfs_phys
+    var_name: csusf_avetoa
+    output_name: csusftoa
+    reduction: none
+    kind: r4
+  - module: gfs_phys
+    var_name: csdsf_ave
+    output_name: csdsf
+    reduction: none
+    kind: r4
+  - module: gfs_phys
+    var_name: csulf_ave
+    output_name: csulf
+    reduction: none
+    kind: r4
+  - module: gfs_phys
+    var_name: csulf_avetoa
+    output_name: csulftoa
+    reduction: none
+    kind: r4
+  - module: gfs_phys
+    var_name: cwork_ave
+    output_name: cwork_aveclm
+    reduction: none
+    kind: r4
+  - module: gfs_phys
+    var_name: evbs_ave
+    reduction: none
+    kind: r4
+  - module: gfs_phys
+    var_name: evcw_ave
+    reduction: none
+    kind: r4
+  - module: gfs_phys
+    var_name: fldcp
+    reduction: none
+    kind: r4
+  - module: gfs_phys
+    var_name: hgt_hyblev1
+    reduction: none
+    kind: r4
+  - module: gfs_phys
+    var_name: spfh_hyblev1
+    reduction: none
+    kind: r4
+  - module: gfs_phys
+    var_name: ugrd_hyblev1
+    reduction: none
+    kind: r4
+  - module: gfs_phys
+    var_name: vgrd_hyblev1
+    reduction: none
+    kind: r4
+  - module: gfs_phys
+    var_name: tmp_hyblev1
+    reduction: none
+    kind: r4
+  - module: gfs_phys
+    var_name: gfluxi
+    output_name: gflux
+    reduction: none
+    kind: r4
+  - module: gfs_phys
+    var_name: lhtfl
+    reduction: none
+    kind: r4
+  - module: gfs_phys
+    var_name: shtfl
+    reduction: none
+    kind: r4
+  - module: gfs_phys
+    var_name: pevpr
+    reduction: none
+    kind: r4
+  - module: gfs_phys
+    var_name: pevpr_ave
+    reduction: none
+    kind: r4
+  - module: gfs_phys
+    var_name: sbsno_ave
+    reduction: none
+    kind: r4
+  - module: gfs_phys
+    var_name: sfexc
+    reduction: none
+    kind: r4
+  - module: gfs_phys
+    var_name: snohf
+    reduction: none
+    kind: r4
+  - module: gfs_phys
+    var_name: snowc_ave
+    reduction: none
+    kind: r4
+  - module: gfs_phys
+    var_name: spfhmax2m
+    output_name: spfhmax_max2m
+    reduction: none
+    kind: r4
+  - module: gfs_phys
+    var_name: spfhmin2m
+    output_name: spfhmin_min2m
+    reduction: none
+    kind: r4
+  - module: gfs_phys
+    var_name: tmpmax2m
+    output_name: tmax_max2m
+    reduction: none
+    kind: r4
+  - module: gfs_phys
+    var_name: tmpmin2m
+    output_name: tmin_min2m
+    reduction: none
+    kind: r4
+  - module: gfs_phys
+    var_name: ssrun_acc
+    reduction: none
+    kind: r4
+  - module: gfs_phys
+    var_name: sunsd_acc
+    reduction: none
+    kind: r4
+  - module: gfs_phys
+    var_name: watr_acc
+    reduction: none
+    kind: r4
+  - module: gfs_phys
+    var_name: wilt
+    reduction: none
+    kind: r4
+  - module: gfs_phys
+    var_name: vbdsf_ave
+    reduction: none
+    kind: r4
+  - module: gfs_phys
+    var_name: vddsf_ave
+    reduction: none
+    kind: r4
+  - module: gfs_phys
+    var_name: nbdsf_ave
+    reduction: none
+    kind: r4
+  - module: gfs_phys
+    var_name: nddsf_ave
+    reduction: none
+    kind: r4
+  - module: gfs_phys
+    var_name: trans_ave
+    reduction: none
+    kind: r4
+  - module: gfs_phys
+    var_name: AOD_550
+    output_name: aod550
+    reduction: none
+    kind: r4
+  - module: gfs_phys
+    var_name: DU_AOD_550
+    output_name: du_aod550
+    reduction: none
+    kind: r4
+  - module: gfs_phys
+    var_name: SU_AOD_550
+    output_name: su_aod550
+    reduction: none
+    kind: r4
+  - module: gfs_phys
+    var_name: BC_AOD_550
+    output_name: bc_aod550
+    reduction: none
+    kind: r4
+  - module: gfs_phys
+    var_name: OC_AOD_550
+    output_name: oc_aod550
+    reduction: none
+    kind: r4
+  - module: gfs_phys
+    var_name: SS_AOD_550
+    output_name: ss_aod550
+    reduction: none
+    kind: r4
+- file_name: @[MOM6_OUTPUT_DIR]/ocean_static
+  time_units: days
+  unlimdim: time
+  freq: -1 days
+  varlist:
+  - module: ocean_model
+    var_name: geolon
+    reduction: none
+    kind: r4
+  - module: ocean_model
+    var_name: geolat
+    reduction: none
+    kind: r4
+  - module: ocean_model
+    var_name: geolon_c
+    reduction: none
+    kind: r4
+  - module: ocean_model
+    var_name: geolat_c
+    reduction: none
+    kind: r4
+  - module: ocean_model
+    var_name: geolon_u
+    reduction: none
+    kind: r4
+  - module: ocean_model
+    var_name: geolat_u
+    reduction: none
+    kind: r4
+  - module: ocean_model
+    var_name: geolon_v
+    reduction: none
+    kind: r4
+  - module: ocean_model
+    var_name: geolat_v
+    reduction: none
+    kind: r4
+  - module: ocean_model
+    var_name: wet_c
+    reduction: none
+    kind: r4
+  - module: ocean_model
+    var_name: wet_u
+    reduction: none
+    kind: r4
+  - module: ocean_model
+    var_name: wet_v
+    reduction: none
+    kind: r4
+  - module: ocean_model
+    var_name: sin_rot
+    reduction: none
+    kind: r4
+  - module: ocean_model
+    var_name: cos_rot
+    reduction: none
+    kind: r4
+- file_name: @[MOM6_OUTPUT_DIR]/ocn%4yr%2mo%2dy%2hr%2mi
+  use_collective_writes: True
+  time_units: hours
+  unlimdim: time
+  start_time: @[SYEAR] @[SMONTH] @[SDAY] @[CHOUR] 0 0
+  freq: @[MOM6_HISTFREQ_N] hours
+  new_file_freq: @[MOM6_HISTFREQ_N] hours
+  varlist:
+  - module: ocean_model
+    var_name: SSH
+    reduction: average
+    kind: r4
+  - module: ocean_model
+    var_name: SST
+    reduction: average
+    kind: r4
+  - module: ocean_model
+    var_name: SSS
+    reduction: average
+    kind: r4
+  - module: ocean_model
+    var_name: speed
+    reduction: average
+    kind: r4
+  - module: ocean_model
+    var_name: SSU
+    reduction: average
+    kind: r4
+  - module: ocean_model
+    var_name: SSV
+    reduction: average
+    kind: r4
+  - module: ocean_model
+    var_name: frazil
+    reduction: average
+    kind: r4
+  - module: ocean_model
+    var_name: ePBL_h_ML
+    output_name: ePBL
+    reduction: average
+    kind: r4
+  - module: ocean_model
+    var_name: MLD_003
+    reduction: average
+    kind: r4
+  - module: ocean_model
+    var_name: MLD_0125
+    reduction: average
+    kind: r4
+  - module: ocean_model
+    var_name: tob
+    reduction: average
+    kind: r4
+  - module: ocean_model_z
+    var_name: uo
+    reduction: average
+    kind: r4
+  - module: ocean_model_z
+    var_name: vo
+    reduction: average
+    kind: r4
+  - module: ocean_model_z
+    var_name: so
+    reduction: average
+    kind: r4
+  - module: ocean_model_z
+    var_name: temp
+    reduction: average
+    kind: r4
+  - module: ocean_model
+    var_name: taux
+    reduction: average
+    kind: r4
+  - module: ocean_model
+    var_name: tauy
+    reduction: average
+    kind: r4
+  - module: ocean_model
+    var_name: latent
+    reduction: average
+    kind: r4
+  - module: ocean_model
+    var_name: sensible
+    reduction: average
+    kind: r4
+  - module: ocean_model
+    var_name: SW
+    reduction: average
+    kind: r4
+  - module: ocean_model
+    var_name: LW
+    reduction: average
+    kind: r4
+  - module: ocean_model
+    var_name: evap
+    reduction: average
+    kind: r4
+  - module: ocean_model
+    var_name: lprec
+    reduction: average
+    kind: r4
+  - module: ocean_model
+    var_name: lrunoff
+    reduction: average
+    kind: r4
+  - module: ocean_model
+    var_name: fprec
+    reduction: average
+    kind: r4
+  - module: ocean_model
+    var_name: LwLatSens
+    reduction: average
+    kind: r4
+  - module: ocean_model
+    var_name: Heat_PmE
+    reduction: average
+    kind: r4
+- file_name: @[MOM6_OUTPUT_DIR]/SST%4yr%2mo%2dy%2hr%2mi
+  use_collective_writes: True
+  time_units: days
+  unlimdim: time
+  start_time: @[SYEAR] @[SMONTH] @[SDAY] @[CHOUR] 0 0
+  freq: 1 days
+  new_file_freq: 1 days
+  varlist:
+  - module: ocean_model
+    var_name: SST
+    output_name: sst
+    reduction: average
+    kind: r4

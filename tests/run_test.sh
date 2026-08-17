@@ -325,8 +325,11 @@ if [[ ${DATM_CDEPS} = 'true' ]] || [[ ${S2S} = 'true' ]]; then
   if [[ ${HAFS} = 'false' ]]; then
     atparse < "${PATHRT}/parm/ice_in.IN" > ice_in
     atparse < "${PATHRT}/parm/${MOM6_INPUT:-MOM_input_${OCNRES}.IN}" > INPUT/MOM_input
-    atparse < "${PATHRT}/parm/diag_table/${DIAG_TABLE:-diag_table_template.IN}" > diag_table
+    #atparse < "${PATHRT}/parm/diag_table/${DIAG_TABLE:-diag_table_template_yaml.IN}" > diag_table.yaml
+    atparse < "${PATHRT}/parm/diag_table/diag_table_template_yaml.IN" > diag_table.yaml
     atparse < "${PATHRT}/parm/MOM6_data_table.IN" > data_table
+    atparse < "${PATHRT}/parm/MOM_layout_025.IN" > INPUT/MOM_layout
+    cp "${PATHRT}/parm/mask_table/mask_table.6.12x10" INPUT/.
   fi
 fi
 

@@ -10,6 +10,7 @@
          restart_input_dir = 'INPUT/',
          restart_output_dir = '@[MOM6_RESTART_DIR]',
          parameter_filename = 'INPUT/MOM_input',
+                              'INPUT/MOM_layout',
                               'INPUT/MOM_override' /
 
 
@@ -25,4 +26,7 @@ EPBL_TAU=21600,
 ISEED_EPBL=201601010023,
 /
 &nam_sfcperts
+/
+&diag_manager_nml
+ use_modern_diag = .true.
 /
