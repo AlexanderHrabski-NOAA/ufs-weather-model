@@ -22,7 +22,7 @@ DT_DYNAM_MOM6=900
 DT_THERM_MOM6=1800
 
 ATM_compute_tasks=${ATM_compute_tasks_cdeps_025}
-OCN_tasks=${OCN_tasks_cdeps_025}
+OCN_tasks=114
 ICE_tasks=${ICE_tasks_cdeps_025}
 
 # ocn/ice resolution
